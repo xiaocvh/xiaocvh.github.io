@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#0b2545">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Python 3 手册">
+  <meta name="description" content="Python 3.10–3.15 最新语法学习手册，每个知识点配插画与可复制的代码示例，支持离线阅读。">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+  <title>Python 3 新语法学习手册</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-icon" src="assets/icons/icon-180.png" alt="Python 3">
+        <div>
+          <div class="brand-title">Python 3 手册</div>
+          <div class="brand-sub" id="brandSub">3.10 → 3.15 语法速查</div>
+        </div>
+      </div>
+      <button class="icon-btn" id="themeBtn" aria-label="切换深色模式" title="切换深色模式">
+        <span id="themeIcon">🌙</span>
+      </button>
+    </header>
+
+    <main class="main-scroll" id="mainScroll">
+      <!-- 手册首页 -->
+      <section class="page" id="page-home">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <span class="pill pill-gold">最新版 3.15</span>
+            <h1>从基础到新语法<br>全装进口袋</h1>
+            <p><span id="heroCount">33</span> 个知识点 · 插画 + 代码示例 · 离线可看</p>
+          </div>
+          <img class="hero-art" src="assets/images/hero.webp" alt="Python 3 徽章插画">
+          <div class="hero-progress">
+            <div class="progress-track"><div class="progress-fill" id="heroProgressFill"></div></div>
+            <div class="progress-label"><span id="heroProgressText">已学 0 / 20</span><span id="heroProgressPct">0%</span></div>
+          </div>
+        </div>
+
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input id="searchInput" type="search" placeholder="搜语法、PEP、关键字…" autocomplete="off">
+          <button id="clearSearch" class="clear-btn" aria-label="清空搜索" hidden>✕</button>
+        </div>
+
+        <div class="chip-row" id="filterRow"></div>
+
+        <div id="lessonList"></div>
+      </section>
+
+      <!-- 收藏 -->
+      <section class="page" id="page-favorites" hidden>
+        <div class="section-head"><h2>我的收藏</h2><span class="muted" id="favCount"></span></div>
+        <div id="favList"></div>
+      </section>
+
+      <!-- 进度 -->
+      <section class="page" id="page-progress" hidden>
+        <div class="section-head"><h2>学习进度</h2></div>
+        <div class="stat-card">
+          <div class="stat-big"><span id="statDone">0</span><small> / <span id="statTotal">33</span> 课</small></div>
+          <div class="stat-sub" id="statHint">从「最新语法」开始，每天吃掉一课</div>
+          <div class="progress-track large"><div class="progress-fill" id="statFill"></div></div>
+        </div>
+        <div class="section-head"><h2>按章节</h2></div>
+        <div id="chapterStats"></div>
+        <div class="section-head"><h2>版本时间线</h2></div>
+        <div class="timeline" id="versionTimeline"></div>
+        <button class="text-btn danger" id="resetProgress">清空学习记录</button>
+      </section>
+
+      <!-- 关于 -->
+      <section class="page" id="page-about" hidden>
+        <div class="about-hero">
+          <img src="assets/images/hero.webp" alt="Python 3 徽章">
+          <h2>Python 3 新语法学习手册</h2>
+          <p>从变量、容器、循环、函数、类这些基础语法，一路讲到 Python 3.10 – 3.15 的最新特性和核心惯用法。每课配独立插画、可复制代码、预期输出与避坑提示，全部打包在 App 内，无网络也能看。</p>
+        </div>
+        <div class="info-card">
+          <h3>📱 装到 iPhone 主屏幕（立即可用）</h3>
+          <ol>
+            <li>用 Safari 打开本手册的网址</li>
+            <li>点底部「分享」按钮 <span class="mono">⬆️</span></li>
+            <li>选「添加到主屏幕」→「添加」</li>
+            <li>桌面会出现独立 App 图标，全屏启动、离线可用</li>
+          </ol>
+        </div>
+        <div class="info-card">
+          <h3>📦 生成可安装的 .ipa</h3>
+          <p>本机环境若是 Windows，无法编译签名 iOS 安装包。项目已内置 Capacitor 工程与一键构建脚本：在有 Xcode 的 Mac 上执行 <span class="mono">./scripts/build-ios.sh</span>，或用 GitHub Actions 的 macOS 云端构建，即可产出签名后的 .ipa（详见 README）。</p>
+        </div>
+        <div class="info-card">
+          <h3>📚 内容依据</h3>
+          <p>参考 Python 官方文档 What's New in 3.14 / 3.15 与对应 PEP（750、810、798、814、661、728、758、765、649/749、634、604、654、701、695 等）。</p>
+        </div>
+        <div class="about-foot">v1.0 · 2026-12 · 本地离线手册</div>
+      </section>
+    </main>
+
+    <nav class="tabbar" id="tabbar">
+      <button class="tab active" data-tab="home"><span class="tab-ico">📖</span><span>手册</span></button>
+      <button class="tab" data-tab="favorites"><span class="tab-ico">⭐</span><span>收藏</span></button>
+      <button class="tab" data-tab="progress"><span class="tab-ico">📊</span><span>进度</span></button>
+      <button class="tab" data-tab="about"><span class="tab-ico">ℹ️</span><span>关于</span></button>
+    </nav>
+
+    <!-- 课程详情抽屉 -->
+    <div class="detail" id="detail" hidden>
+      <div class="detail-bar">
+        <button class="detail-back" id="detailBack">‹ 返回</button>
+        <div class="detail-bar-title" id="detailBarTitle"></div>
+        <button class="icon-btn" id="detailFav" aria-label="收藏">☆</button>
+      </div>
+      <div class="detail-scroll" id="detailScroll"></div>
+      <div class="detail-foot">
+        <button class="nav-lesson" id="prevLesson">‹ 上一课</button>
+        <button class="mark-btn" id="markLearned">标记已学</button>
+        <button class="nav-lesson" id="nextLesson">下一课 ›</button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="data/lessons.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
