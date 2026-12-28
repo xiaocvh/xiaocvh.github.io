@@ -1,4 +1,4 @@
-const CACHE = "py3-handbook-v2";
+const CACHE = "py3-handbook-v3";
 const ASSETS = [
   "./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest",
   "./data/lessons.js",
@@ -20,7 +20,15 @@ const ASSETS = [
   "./assets/images/bas-set.webp", "./assets/images/bas-if.webp",
   "./assets/images/bas-loop.webp", "./assets/images/bas-function.webp",
   "./assets/images/bas-class.webp", "./assets/images/bas-exception.webp",
-  "./assets/images/bas-module.webp"
+  "./assets/images/bas-module.webp",
+  "./assets/images/lib-pathlib.webp", "./assets/images/lib-json.webp",
+  "./assets/images/lib-datetime.webp", "./assets/images/lib-collections.webp",
+  "./assets/images/lib-itertools.webp", "./assets/images/lib-re.webp",
+  "./assets/images/lib-logging.webp", "./assets/images/lib-sqlite3.webp",
+  "./assets/images/lib-requests.webp", "./assets/images/lib-numpy.webp",
+  "./assets/images/lib-pandas.webp", "./assets/images/lib-pydantic.webp",
+  "./assets/images/lib-pytest.webp", "./assets/images/lib-fastapi.webp",
+  "./assets/images/lib-rich.webp"
 ];
 
 self.addEventListener("install", (e) => {

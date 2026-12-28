@@ -73,6 +73,7 @@
     const f = state.filter;
     if (f === "all") return true;
     if (f === "basics") return l.chapter === "basics";
+    if (f === "libs") return l.chapter === "libs";
     if (f === "3.15") return l.version.includes("3.15");
     if (f === "3.14") return l.version.includes("3.14");
     if (f === "modern") return l.chapter === "modern";
@@ -113,6 +114,7 @@
     const chips = [
       ["all", `全部 ${ALL.length}`],
       ["basics", "基础语法"],
+      ["libs", "常用库"],
       ["3.15", "3.15 新特性"],
       ["3.14", "3.14 新特性"],
       ["modern", "3.10–3.13"],
