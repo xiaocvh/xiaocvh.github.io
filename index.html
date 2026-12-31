@@ -1,137 +1,289 @@
-<!doctype html>
-<html lang="zh-CN">
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
-  <meta name="theme-color" content="#0b2545">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Python 3 手册">
-  <meta name="description" content="Python 3.10–3.15 最新语法学习手册，每个知识点配插画与可复制的代码示例，支持离线阅读。">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
-  <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
-  <title>Python 3 新语法学习手册</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>陈金华 · 个人主页 | 我的笔记 · 我的书签 &amp; 我的简历</title>
+  <meta name="description" content="陈金华个人主页：九年 Java 后端开发经验，分类整理的运维命令笔记、266 个常用书签导航，以及一页式个人简历。">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <div id="app" class="app-shell">
-    <header class="topbar">
-      <div class="brand">
-        <img class="brand-icon" src="assets/icons/icon-180.png" alt="Python 3">
-        <div>
-          <div class="brand-title">Python 3 手册</div>
-          <div class="brand-sub" id="brandSub">3.10 → 3.15 语法速查</div>
-        </div>
-      </div>
-      <button class="icon-btn" id="themeBtn" aria-label="切换深色模式" title="切换深色模式">
-        <span id="themeIcon">🌙</span>
-      </button>
-    </header>
+<body id="home">
+  <!-- 动态粒子背景 -->
+  <canvas id="particles" aria-hidden="true"></canvas>
 
-    <main class="main-scroll" id="mainScroll">
-      <!-- 手册首页 -->
-      <section class="page" id="page-home">
-        <div class="hero-card">
-          <div class="hero-copy">
-            <span class="pill pill-gold">最新版 3.15</span>
-            <h1>从基础到新语法<br>全装进口袋</h1>
-            <p><span id="heroCount">48</span> 个知识点 · 插画 + 代码示例 · 离线可看</p>
-          </div>
-          <img class="hero-art" src="assets/images/hero.webp" alt="Python 3 徽章插画">
-          <div class="hero-progress">
-            <div class="progress-track"><div class="progress-fill" id="heroProgressFill"></div></div>
-            <div class="progress-label"><span id="heroProgressText">已学 0 / 20</span><span id="heroProgressPct">0%</span></div>
-          </div>
-        </div>
-
-        <div class="search-wrap">
-          <span class="search-icon">🔍</span>
-          <input id="searchInput" type="search" placeholder="搜语法、PEP、关键字…" autocomplete="off">
-          <button id="clearSearch" class="clear-btn" aria-label="清空搜索" hidden>✕</button>
-        </div>
-
-        <div class="chip-row" id="filterRow"></div>
-
-        <div id="lessonList"></div>
-      </section>
-
-      <!-- 收藏 -->
-      <section class="page" id="page-favorites" hidden>
-        <div class="section-head"><h2>我的收藏</h2><span class="muted" id="favCount"></span></div>
-        <div id="favList"></div>
-      </section>
-
-      <!-- 进度 -->
-      <section class="page" id="page-progress" hidden>
-        <div class="section-head"><h2>学习进度</h2></div>
-        <div class="stat-card">
-          <div class="stat-big"><span id="statDone">0</span><small> / <span id="statTotal">48</span> 课</small></div>
-          <div class="stat-sub" id="statHint">从「最新语法」开始，每天吃掉一课</div>
-          <div class="progress-track large"><div class="progress-fill" id="statFill"></div></div>
-        </div>
-        <div class="section-head"><h2>按章节</h2></div>
-        <div id="chapterStats"></div>
-        <div class="section-head"><h2>版本时间线</h2></div>
-        <div class="timeline" id="versionTimeline"></div>
-        <button class="text-btn danger" id="resetProgress">清空学习记录</button>
-      </section>
-
-      <!-- 关于 -->
-      <section class="page" id="page-about" hidden>
-        <div class="about-hero">
-          <img src="assets/images/hero.webp" alt="Python 3 徽章">
-          <h2>Python 3 新语法学习手册</h2>
-          <p>从变量、容器、循环、函数、类这些基础语法，到 pathlib / pandas / requests 等常用库，再到 Python 3.10 – 3.15 的最新特性与核心惯用法。每课配独立插画、可复制代码、预期输出与避坑提示，全部打包在 App 内，无网络也能看。</p>
-        </div>
-        <div class="info-card">
-          <h3>📱 装到 iPhone 主屏幕（立即可用）</h3>
-          <ol>
-            <li>用 Safari 打开本手册的网址</li>
-            <li>点底部「分享」按钮 <span class="mono">⬆️</span></li>
-            <li>选「添加到主屏幕」→「添加」</li>
-            <li>桌面会出现独立 App 图标，全屏启动、离线可用</li>
-          </ol>
-        </div>
-        <div class="info-card">
-          <h3>📦 生成可安装的 .ipa</h3>
-          <p>本机环境若是 Windows，无法编译签名 iOS 安装包。项目已内置 Capacitor 工程与一键构建脚本：在有 Xcode 的 Mac 上执行 <span class="mono">./scripts/build-ios.sh</span>，或用 GitHub Actions 的 macOS 云端构建，即可产出签名后的 .ipa（详见 README）。</p>
-        </div>
-        <div class="info-card">
-          <h3>📚 内容依据</h3>
-          <p>参考 Python 官方文档 What's New in 3.14 / 3.15 与对应 PEP（750、810、798、814、661、728、758、765、649/749、634、604、654、701、695 等）。</p>
-        </div>
-        <div class="about-foot">v1.0 · 2026-12 · 本地离线手册</div>
-      </section>
-    </main>
-
-    <nav class="tabbar" id="tabbar">
-      <button class="tab active" data-tab="home"><span class="tab-ico">📖</span><span>手册</span></button>
-      <button class="tab" data-tab="favorites"><span class="tab-ico">⭐</span><span>收藏</span></button>
-      <button class="tab" data-tab="progress"><span class="tab-ico">📊</span><span>进度</span></button>
-      <button class="tab" data-tab="about"><span class="tab-ico">ℹ️</span><span>关于</span></button>
-    </nav>
-
-    <!-- 课程详情抽屉 -->
-    <div class="detail" id="detail" hidden>
-      <div class="detail-bar">
-        <button class="detail-back" id="detailBack">‹ 返回</button>
-        <div class="detail-bar-title" id="detailBarTitle"></div>
-        <button class="icon-btn" id="detailFav" aria-label="收藏">☆</button>
-      </div>
-      <div class="detail-scroll" id="detailScroll"></div>
-      <div class="detail-foot">
-        <button class="nav-lesson" id="prevLesson">‹ 上一课</button>
-        <button class="mark-btn" id="markLearned">标记已学</button>
-        <button class="nav-lesson" id="nextLesson">下一课 ›</button>
-      </div>
+  <div class="page">
+    <!-- 顶部公告条（参考 ascript.cn 的公告栏） -->
+    <div class="announce">
+      <span class="announce-pill">NEW</span>
+      <span id="announceText"></span>
+      <a href="#" class="announce-link" data-view="notes">查看笔记 →</a>
     </div>
 
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <!-- 顶部导航：模块原地切换，不滚动 -->
+    <header class="navbar">
+      <div class="nav-inner">
+        <a class="brand" href="#" data-view="home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.5" y="4" width="19" height="16" rx="3"></rect>
+              <path d="m7 9 3 3-3 3"></path><path d="M13 15h4"></path>
+            </svg>
+          </span>
+          <span class="brand-text"><strong id="brandName"></strong><small id="brandSub"></small></span>
+        </a>
+        <nav class="nav-links" aria-label="主导航">
+          <a href="#" data-view="home" class="active">首页</a>
+          <a href="#" data-view="notes">我的笔记</a>
+          <a href="#" data-view="bookmarks">我的书签</a>
+          <a href="#" data-view="resume">我的简历</a>
+        </nav>
+        <div class="nav-actions">
+          <button id="navTheme" class="icon-btn" type="button" title="切换明暗主题" aria-label="切换明暗主题">☾</button>
+          <a class="nav-cta" href="#" data-view="resume">关于我</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ===== 首页视图 ===== -->
+      <div id="view-home" class="view active">
+        <section class="hero">
+          <div class="hero-bg" aria-hidden="true"></div>
+          <div class="container hero-grid">
+            <div class="hero-copy">
+              <div class="eyebrow" id="heroEyebrow"></div>
+              <h1><span id="heroTitle1"></span><br><span class="grad" id="heroTitle2"></span></h1>
+              <p class="hero-sub" id="heroSubtitle"></p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#" data-view="notes">进入我的笔记 <span>→</span></a>
+                <a class="btn btn-ghost" href="#" data-view="bookmarks">打开我的书签</a>
+                <a class="btn btn-ghost" href="#" data-view="resume">查看我的简历</a>
+              </div>
+              <div class="hero-stats" id="heroStats"></div>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+              <div class="terminal">
+                <div class="terminal-bar">
+                  <span class="dots"><i></i><i></i><i></i></span>
+                  <span class="terminal-title">~/ops-cheatsheet — bash</span>
+                  <span class="terminal-tag">LIVE</span>
+                </div>
+                <div class="terminal-body">
+                  <div class="t-row"><span class="t-prompt">$</span> docker compose up -d --build <span class="t-cm"># 一键发布</span></div>
+                  <div class="t-row t-ok">✔ container web started · healthz 200 OK</div>
+                  <div class="t-row"><span class="t-prompt">$</span> kubectl rollout status deploy/web <span class="t-cm"># 滚动发布</span></div>
+                  <div class="t-row t-ok">✔ deployment "web" successfully rolled out</div>
+                  <div class="t-row"><span class="t-prompt">$</span> git reflog --oneline -3 <span class="t-cm"># 找回提交</span></div>
+                  <div class="t-row t-dim">a1b2c3d HEAD@{0}: commit: docs: 补充 K8s 排障速查</div>
+                  <div class="t-row t-dim">9f8e7d6 HEAD@{1}: commit: feat: 日志清理脚本模板</div>
+                  <div class="t-row t-cursor"><span class="t-prompt">$</span> <span class="cursor"></span></div>
+                </div>
+              </div>
+              <div class="float-card float-a">
+                <span class="float-icon">⌘</span>
+                <div><strong>35 组命令</strong><small>带中文注释 · 一键复制</small></div>
+              </div>
+              <div class="float-card float-b">
+                <span class="float-dot"></span>
+                <div><strong>分类即查即用</strong><small>Git / Docker / K8s / Linux / Shell</small></div>
+              </div>
+            </div>
+          </div>
+          <div class="container chips" id="heroChips"></div>
+        </section>
+
+        <!-- 三个模块的入口卡片 -->
+        <section class="entries">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <div class="eyebrow">EXPLORE · 三个模块</div>
+                <h2>点开看看 <span class="count-badge">原地切换</span></h2>
+                <p>技术笔记、常用书签和个人简历，切换时直接淡入替换，不跳页、不往下滚。</p>
+              </div>
+            </div>
+            <div class="entry-grid">
+              <a class="entry-card" href="#" data-view="notes">
+                <div class="entry-icon">⌘</div>
+                <div class="entry-body">
+                  <span class="entry-kicker">01 / MY NOTES</span>
+                  <h3>我的笔记</h3>
+                  <p>5 大技术方向、35 组带注释的命令、10 条排障速查，支持实时搜索与一键复制。</p>
+                  <span class="entry-more">打开笔记 <i>→</i></span>
+                </div>
+              </a>
+              <a class="entry-card" href="#" data-view="bookmarks">
+                <div class="entry-icon mid">✦</div>
+                <div class="entry-body">
+                  <span class="entry-kicker">02 / BOOKMARKS</span>
+                  <h3>我的书签</h3>
+                  <p>266 个常用站点按 22 个文件夹排成二维卡片墙，点一下就能直达，支持搜索与分类筛选。</p>
+                  <span class="entry-more">打开书签 <i>→</i></span>
+                </div>
+              </a>
+              <a class="entry-card" href="#" data-view="resume">
+                <div class="entry-icon alt">◈</div>
+                <div class="entry-body">
+                  <span class="entry-kicker">03 / RESUME</span>
+                  <h3>我的简历</h3>
+                  <p>9 年 Java 后端开发经历，账号认证、SaaS 多租户与容器化交付实践，一键导出 PDF。</p>
+                  <span class="entry-more">打开简历 <i>→</i></span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===== 模块一：我的笔记 ===== -->
+      <div id="view-notes" class="view">
+        <section id="notes" class="module notes-module">
+          <div class="container">
+            <div class="view-switcher" role="tablist" aria-label="模块切换">
+              <button type="button" class="switch-btn active" data-view="notes">我的笔记</button>
+              <button type="button" class="switch-btn" data-view="bookmarks">我的书签</button>
+              <button type="button" class="switch-btn" data-view="resume">我的简历</button>
+            </div>
+            <div class="section-head">
+              <div>
+                <div class="eyebrow">01 / MY NOTES · 知识库</div>
+                <h2>我的笔记 <span class="count-badge" id="notesBadge"></span></h2>
+                <p>把常用命令按场景归类，每条都补了中文注释；支持实时搜索、一键复制，左侧按分类快速跳转。</p>
+              </div>
+              <div class="section-head-aside">⌘ K 快速聚焦搜索</div>
+            </div>
+
+            <div class="notes-shell">
+              <div class="notes-toolbar">
+                <div class="search-wrap">
+                  <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+                  <input id="noteSearch" type="search" placeholder="搜索命令、参数或注释，例如 prune、reflog、探针…" autocomplete="off">
+                </div>
+                <span id="noteCount" class="note-count"></span>
+              </div>
+              <div class="pills" id="categoryPills"></div>
+              <div class="notes-body">
+                <aside class="notes-sidebar" id="notesNav" aria-label="笔记分类导航"></aside>
+                <div class="notes-content" id="notesContent"></div>
+              </div>
+              <div id="notesEmpty" class="empty">没有匹配的命令，换个关键词试试。</div>
+            </div>
+            <p class="module-footnote">整理自日常运维场景 · 删除类操作（reset --hard / prune --volumes / rm -f / clean -fd）执行前请先预演确认</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===== 模块二：我的书签 ===== -->
+      <div id="view-bookmarks" class="view">
+        <section id="bookmarks" class="module bookmarks-module">
+          <div class="container">
+            <div class="view-switcher" role="tablist" aria-label="模块切换">
+              <button type="button" class="switch-btn" data-view="notes">我的笔记</button>
+              <button type="button" class="switch-btn active" data-view="bookmarks">我的书签</button>
+              <button type="button" class="switch-btn" data-view="resume">我的简历</button>
+            </div>
+            <div class="section-head">
+              <div>
+                <div class="eyebrow">02 / BOOKMARKS · 书签导航</div>
+                <h2>我的书签 <span class="count-badge" id="bmBadge"></span></h2>
+                <p>从 Chrome 书签导入，按文件夹排成二维卡片墙；每个站点都是可点击的按钮，点开即在新标签页访问。</p>
+              </div>
+              <div class="section-head-aside">点击卡片直接打开 ↗</div>
+            </div>
+
+            <div class="bm-shell">
+              <div class="notes-toolbar">
+                <div class="search-wrap">
+                  <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+                  <input id="bmSearch" type="search" placeholder="搜索书签名称、网址或文件夹，例如 Java、ComfyUI、GitHub…" autocomplete="off">
+                </div>
+                <span id="bmCount" class="note-count"></span>
+              </div>
+              <div class="pills" id="bmPills"></div>
+              <div class="notes-body">
+                <aside class="notes-sidebar" id="bmNav" aria-label="书签文件夹导航"></aside>
+                <div class="bm-content" id="bmContent"></div>
+              </div>
+              <div id="bmEmpty" class="empty">没有匹配的书签，换个关键词试试。</div>
+            </div>
+            <p class="module-footnote" id="bmFootnote"></p>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===== 模块三：我的简历 ===== -->
+      <div id="view-resume" class="view">
+        <section id="resume" class="module resume-module">
+          <div class="container">
+            <div class="view-switcher" role="tablist" aria-label="模块切换">
+              <button type="button" class="switch-btn" data-view="notes">我的笔记</button>
+              <button type="button" class="switch-btn" data-view="bookmarks">我的书签</button>
+              <button type="button" class="switch-btn active" data-view="resume">我的简历</button>
+            </div>
+            <div class="section-head">
+              <div>
+                <div class="eyebrow">03 / RESUME · 个人简历</div>
+                <h2>我的简历 <span class="count-badge">一页纸</span></h2>
+                <p>工作经历、核心技能与项目实践，联系方式已做脱敏处理；支持直接打印或导出 PDF。</p>
+              </div>
+              <button id="printResume" class="btn btn-primary print-btn" type="button">打印 / 导出 PDF</button>
+            </div>
+            <div id="resumeSheet" class="resume-sheet"></div>
+            <p class="module-footnote" id="privacyNote"></p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- 页脚（参考 ascript.cn 的多栏页脚） -->
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#" data-view="home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2.5" y="4" width="19" height="16" rx="3"></rect>
+                <path d="m7 9 3 3-3 3"></path><path d="M13 15h4"></path>
+              </svg>
+            </span>
+            <span class="brand-text"><strong id="footerBrand"></strong></span>
+          </a>
+          <p>把每一次踩坑，写成可复用的答案。<br>纯静态页面，数据写死在 JS，零后端依赖。</p>
+        </div>
+        <div>
+          <h4>站点导航</h4>
+          <a href="#" data-view="home">首页</a>
+          <a href="#" data-view="notes">我的笔记</a>
+          <a href="#" data-view="bookmarks">我的书签</a>
+          <a href="#" data-view="resume">我的简历</a>
+        </div>
+        <div>
+          <h4>笔记分类</h4>
+          <a href="#" data-view="notes" data-cat="git">Git</a>
+          <a href="#" data-view="notes" data-cat="docker">Docker</a>
+          <a href="#" data-view="notes" data-cat="k8s">Kubernetes</a>
+          <a href="#" data-view="notes" data-cat="linux">Linux</a>
+          <a href="#" data-view="notes" data-cat="shell">Shell 脚本</a>
+        </div>
+        <div>
+          <h4>联系方式</h4>
+          <a href="#" data-view="resume">手机号：150****6016（已脱敏）</a>
+          <a href="#" data-view="resume">邮箱：276****@qq.com（已脱敏）</a>
+          <a href="#" data-view="resume">期望城市：深圳（可接受杭州）</a>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>Copyright © 2026 <span id="footerBrand2"></span> · 个人主页</span>
+        <span>Deployed with GitHub Pages · HTML / CSS / JavaScript</span>
+      </div>
+    </footer>
   </div>
 
-  <script src="data/lessons.js"></script>
+  <button id="topBtn" class="top-btn" type="button" title="回到顶部">↑</button>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="bookmarks.js"></script>
+  <script src="data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
